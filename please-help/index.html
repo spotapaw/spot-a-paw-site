@@ -99,9 +99,13 @@ src="https://www.facebook.com/tr?id=2131813564093060&ev=PageView&noscript=1"
   var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF5eXlkbWpycnR5YXV5YXdoZW9zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU0ODU5MjMsImV4cCI6MjEwMTA2MTkyM30.O93FlNx3Sd0QGutNLUEcGH-aUMa4KNcn_V-rzVZc9-o';
   // public_reports is the narrow anon-readable view behind share links:
   // no lat/lng, no reporter id or name. Only pins that still need help.
+  var HIDE = ['09325d7e-65e6-4a56-ad33-dac9def42932']; // demo.karim tutorial pin, AI photo (11 Dec)
   var URL_ = SB + '/rest/v1/public_reports' +
     '?select=id,title,description,media_url,image_url,media_type,poster_url,paw_type,category,status,created_at' +
-    '&status=in.(reported,confirmed,in_progress)&order=created_at.desc&limit=60';
+    '&status=in.(reported,confirmed,in_progress)' +
+    // Pins kept off this public list (tutorial demo data, not real animals).
+    '&id=not.in.(' + HIDE.join(',') + ')' +
+    '&order=created_at.desc&limit=60';
 
   var q = new URLSearchParams(location.search).get('lang');
   var ar = q ? q === 'ar' : /^ar\b/i.test(navigator.language || '');
