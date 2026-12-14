@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How-to videos — Spot a Paw</title>
-<meta name="description" content="Short videos that show you how to use Spot a Paw. Tap play.">
+<meta name="description" content="Short videos that show you how to use Spot a Paw. Tap one to watch.">
 <link rel="icon" href="https://qyyydmjrrtyauyawheos.supabase.co/storage/v1/object/public/report-media/ea87c808-aa49-4286-829b-e69250be5b84/icons/app_icon_spotpin.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
@@ -28,20 +28,26 @@ html[dir=rtl] body{font-family:Cairo,var(--body)}
 .vb{display:flex;flex-wrap:wrap;gap:.5rem}
 .vb a,.vb button{font:700 .9rem var(--body);min-height:44px;padding:0 1rem;border-radius:999px;border:2px solid var(--nile);background:transparent;color:var(--nile);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
 .vb .yt{background:var(--orange);border-color:var(--orange);color:#fff}
+.sec{font-family:var(--display);color:var(--nile);font-size:1.2rem;margin:1.6rem 0 .7rem}
+html[dir=rtl] .sec{font-family:Cairo,var(--display)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:.6rem;padding-bottom:2.5rem}
+.c{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.45rem;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:.5rem}
+.c b{font-family:var(--display);font-size:.82rem;line-height:1.2;min-height:3.6em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+html[dir=rtl] .c b{font-family:Cairo,var(--display);font-size:.9rem}
+.th{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--nile)}
+.th img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.th .d{position:absolute;bottom:6px;inset-inline-end:6px;background:rgba(0,0,0,.7);color:#fff;font-size:.75rem;font-weight:700;padding:.1rem .4rem;border-radius:6px}
+.th .p{position:absolute;inset:0;margin:auto;width:34px;height:34px;border-radius:50%;background:var(--orange);display:grid;place-items:center;color:#fff;font-size:.9rem;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.vc h1{font-size:1.5rem;text-align:center;margin:.2rem 0 .8rem}
 .one{max-width:560px;margin:0 auto;padding:1.4rem 0 3rem}
 .one .vc video{max-width:380px}
 </style>
 </head>
 <body>
 <header class="vh"><div class="wrap">
-<h1>How-to videos</h1><p>Short videos that show you how to use Spot a Paw. Tap play.</p>
+<h1>How-to videos</h1><p>Short videos that show you how to use Spot a Paw. Tap one to watch.</p>
 <a class="ln" href="videos-ar.html">العربية</a> <a class="ln" href="help.html">Help centre</a>
 </div></header>
-<main class="wrap"><div class="vgrid"><article class="vc" id="signup">
-  <video controls playsinline preload="metadata" src="assets/howto/signup-en.mp4"></video>
-  <h2>How to create an account</h2>
-  <ol><li>Open the app and tap Start Rescuing.</li><li>Type your email and a password (at least 6 characters).</li><li>Scroll down, pick a badge, then tap Create Account.</li><li>Open the email from Spot-a-Paw and tap Confirm my email. Check Updates or Spam, and use the newest email.</li><li>Go back to the app and sign in.</li></ol>
-  <div class="vb"><button type="button" data-url="https://spot-a-paw.com/v/signup/">Copy link</button></div>
-</article></div></main>
+<main class="wrap"><h2 class="sec">Getting started</h2><div class="grid"><a class="c" href="v/signup/"><b>How to create an account</b><div class="th"><img src="assets/howto/signup-en.jpg" alt="" loading="lazy"><span class="p">▶</span><span class="d">0:30</span></div></a></div></main>
 <script>{document.addEventListener('click',async e=>{const b=e.target.closest('[data-url]');if(!b)return;const t=b.textContent;try{await navigator.clipboard.writeText(b.dataset.url);b.textContent='Link copied'}catch(_){prompt('',b.dataset.url)}setTimeout(()=>b.textContent=t,1800)})}</script>
 </body></html>
