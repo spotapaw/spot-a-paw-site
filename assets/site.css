@@ -38,9 +38,21 @@ p{margin:0 0 1em}
 .nav-links{display:flex;gap:1.4rem;margin-left:auto;align-items:center}
 .nav-links a{color:var(--ivory);text-decoration:none;font-weight:600;font-size:.95rem;opacity:.85}
 .nav-links a:hover{opacity:1}
+.nav-links .lang-pill{font-size:.82rem;padding:.3rem .7rem;border:1px solid rgba(242,235,221,.35);border-radius:999px;opacity:.9}
+.nav-links a.active:not(.btn){color:var(--orange);opacity:1}
 .nav-links .btn-ghost{opacity:1;color:var(--ivory);border-color:var(--ivory)}
+.brand,.nav-links a{white-space:nowrap}
+.brand{flex:none}
+.nav-links .btn-sm{display:inline-flex;align-items:center;gap:.45rem}
+.nav-truck{width:26px;height:16px;flex:none;overflow:visible}
+.nav-truck .tk{animation:truckDrive 2.4s ease-in-out infinite}
+.nav-truck .wh{animation:truckBob .4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes truckDrive{0%,100%{transform:translateX(-2px)}50%{transform:translateX(3px)}}
+@keyframes truckBob{to{transform:translateY(-.6px)}}
+@media (prefers-reduced-motion:reduce){.nav-truck .tk,.nav-truck .wh{animation:none}}
+@media (max-width:1180px) and (min-width:1001px){.nav .wrap{gap:1rem}.nav-links{gap:.95rem}.nav-links a{font-size:.88rem}.nav-links .btn-sm{padding:.5rem .8rem}}
 .nav-toggle{display:none;margin-left:auto;background:none;border:0;color:var(--ivory);font-size:1.6rem;cursor:pointer}
-@media (max-width:860px){
+@media (max-width:1000px){
   .nav-links{display:none;position:absolute;left:0;right:0;top:68px;background:var(--deep);flex-direction:column;padding:1rem 4vw 1.4rem;gap:1rem;border-bottom:1px solid rgba(242,235,221,.1)}
   .nav-links.open{display:flex}
   .nav-toggle{display:block}

@@ -88,3 +88,23 @@
   });
   show(0); play();
 })();
+
+// Nav: highlight the item for the page or section you are on (orange).
+(function () {
+  const links = [...document.querySelectorAll('.nav-links > a:not(.btn):not(.lang-pill)')];
+  if (!links.length) return;
+  const here = location.pathname.replace(/index(-ar)?\.html$/, '').replace(/-ar(\.html)$/, '$1');
+  const norm = (a) => { const u = new URL(a.href, location.href); return { path: u.pathname.replace(/index(-ar)?\.html$/, '').replace(/-ar(\.html)$/, '$1'), hash: u.hash, same: u.origin === location.origin }; };
+  const set = (a) => links.forEach(l => l.classList.toggle('active', l === a));
+  const pageLink = links.find(a => { const n = norm(a); return n.same && !n.hash && n.path === here; });
+  const secLinks = links.filter(a => { const n = norm(a); return n.same && n.hash && n.path === here && document.querySelector(n.hash); });
+  if (pageLink) set(pageLink);
+  links.forEach(a => a.addEventListener('click', () => set(a)));
+  if (!secLinks.length) return;
+  const onScroll = () => {
+    let cur = null;
+    secLinks.forEach(a => { const el = document.querySelector(norm(a).hash); if (el.getBoundingClientRect().top <= 120) cur = a; });
+    if (cur) set(cur); else if (!pageLink) set(null);
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
