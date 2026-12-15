@@ -93,13 +93,17 @@
 (function () {
   const links = [...document.querySelectorAll('.nav-links > a:not(.btn):not(.lang-pill)')];
   if (!links.length) return;
+  // Phone: the first three items (How it works, How-to videos, Please help) also sit in a short bar across the top.
+  const nav = document.querySelector('.nav');
+  const mlinks = links.slice(0, 3).map(a => { const c = a.cloneNode(true); c.removeAttribute('style'); return c; });
+  if (nav) { const bar = document.createElement('nav'); bar.className = 'mnav'; bar.setAttribute('aria-label', document.documentElement.lang === 'ar' ? 'الأقسام الرئيسية' : 'Main'); const w = document.createElement('div'); w.className = 'wrap'; mlinks.forEach(c => w.appendChild(c)); bar.appendChild(w); nav.after(bar); }
   const here = location.pathname.replace(/index(-ar)?\.html$/, '').replace(/-ar(\.html)$/, '$1');
   const norm = (a) => { const u = new URL(a.href, location.href); return { path: u.pathname.replace(/index(-ar)?\.html$/, '').replace(/-ar(\.html)$/, '$1'), hash: u.hash, same: u.origin === location.origin }; };
-  const set = (a) => links.forEach(l => l.classList.toggle('active', l === a));
+  const set = (a) => links.forEach((l, i) => { l.classList.toggle('active', l === a); if (mlinks[i]) mlinks[i].classList.toggle('active', l === a); });
   const pageLink = links.find(a => { const n = norm(a); return n.same && !n.hash && n.path === here; });
   const secLinks = links.filter(a => { const n = norm(a); return n.same && n.hash && n.path === here && document.querySelector(n.hash); });
   if (pageLink) set(pageLink);
-  links.forEach(a => a.addEventListener('click', () => set(a)));
+  links.forEach((a, i) => { a.addEventListener('click', () => set(a)); if (mlinks[i]) mlinks[i].addEventListener('click', () => set(a)); });
   if (!secLinks.length) return;
   const onScroll = () => {
     let cur = null;
