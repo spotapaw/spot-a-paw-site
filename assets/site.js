@@ -99,11 +99,11 @@
   const ICON = {
     how: '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
     vid: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>',
-    res: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>',
+    res: '<path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/>',
     menu: '<path d="M4 7h16M4 12h16M4 17h16"/>'
   };
   const svg = (k) => '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICON[k] + '</svg>';
-  const short = ar ? ['إزاي بيشتغل', 'الفيديوهات', 'إنقاذ'] : ['How it works', 'Videos', 'Rescue'];
+  const short = ar ? ['إزاي بيشتغل', 'الفيديوهات', 'استغاثة'] : ['How it works', 'Videos', 'SOS'];
   const mlinks = links.slice(0, 3).map((a, i) => { const c = document.createElement('a'); c.href = a.getAttribute('href'); c.innerHTML = svg(['how', 'vid', 'res'][i]) + '<span>' + short[i] + '</span>'; a.classList.add('in-tab'); return c; });
   const panel = document.querySelector('.nav-links');
   if (nav && panel) {
