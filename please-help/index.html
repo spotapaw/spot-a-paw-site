@@ -71,7 +71,7 @@ src="https://www.facebook.com/tr?id=2131813564093060&ev=PageView&noscript=1"
     <a class="brand" href="/"><img src="https://qyyydmjrrtyauyawheos.supabase.co/storage/v1/object/public/report-media/ea87c808-aa49-4286-829b-e69250be5b84/icons/brand_logo_spotpin_v1.png" alt="Spot a Paw"> Spot a Paw</a>
     <button class="nav-toggle" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
     <div class="nav-links">
-      <a href="/ai.html">Smart tools</a>
+      <a href="/#how">How it works</a>
       <a href="/videos.html">How-to videos</a>
       <a href="/please-help/">Please help</a>
       <a href="/help.html">Help centre</a>
@@ -150,7 +150,7 @@ src="https://www.facebook.com/tr?id=2131813564093060&ev=PageView&noscript=1"
   if (ar) {
     document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl';
     document.title = 'ساعدهم الآن — Spot a Paw';
-    var NAVAR = {'/ai.html':['/ai-ar.html','الأدوات الذكية'],'/videos.html':['/videos-ar.html','فيديوهات الشرح'],'/please-help/':['/please-help/?lang=ar','ساعدهم الآن'],'/help.html':['/help-ar.html','مركز المساعدة']};
+    var NAVAR = {'/#how':['/index-ar.html#how','إزاي بيشتغل'],'/videos.html':['/videos-ar.html','فيديوهات الشرح'],'/please-help/':['/please-help/?lang=ar','ساعدهم الآن'],'/help.html':['/help-ar.html','مركز المساعدة']};
     document.querySelectorAll('.nav-links > a:not(.btn):not(.lang-pill)').forEach(function (a) { var t = NAVAR[a.getAttribute('href')]; if (t) { a.setAttribute('href', t[0]); a.textContent = t[1]; } });
     var lp = document.querySelector('.nav-links .lang-pill'); if (lp) { lp.href = '/please-help/'; lp.textContent = 'English'; lp.lang = 'en'; }
     var oa = document.querySelector('.nav-links .btn-orange'); if (oa) oa.textContent = 'افتح التطبيق';

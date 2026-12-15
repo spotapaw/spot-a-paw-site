@@ -103,7 +103,7 @@
   if (!secLinks.length) return;
   const onScroll = () => {
     let cur = null;
-    secLinks.forEach(a => { const el = document.querySelector(norm(a).hash); if (el.getBoundingClientRect().top <= 120) cur = a; });
+    secLinks.forEach(a => { const el = document.querySelector(norm(a).hash); if (el.getBoundingClientRect().top <= 150) cur = a; });
     if (cur) set(cur); else if (!pageLink) set(null);
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
@@ -116,7 +116,7 @@
   let last = null;
   const onScroll = () => {
     let cur = null;
-    links.forEach(a => { if (document.querySelector(a.getAttribute('href')).getBoundingClientRect().top <= 140) cur = a; });
+    links.forEach(a => { if (document.querySelector(a.getAttribute('href')).getBoundingClientRect().top <= 150) cur = a; });
     if (cur === last) return; last = cur;
     links.forEach(l => l.classList.toggle('active', l === cur));
     if (cur) bar.querySelector('.wrap').scrollTo({ left: cur.offsetLeft - 40, behavior: 'smooth' });
@@ -126,8 +126,10 @@
 
 // Jump links (#section): scroll only this page, so the menu and section bar stay in view.
 document.addEventListener('click', (e) => {
-  const a = e.target.closest('a[href^="#"]'); if (!a) return;
-  const id = a.getAttribute('href'); if (id.length < 2) return;
+  const a = e.target.closest('a[href*="#"]'); if (!a) return;
+  const u = new URL(a.href, location.href);
+  if (u.origin !== location.origin || u.pathname !== location.pathname || u.hash.length < 2) return;
+  const id = u.hash;
   const el = document.querySelector(id); if (!el) return;
   e.preventDefault();
   const off = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
