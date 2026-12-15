@@ -44,12 +44,15 @@ p{margin:0 0 1em}
 .brand,.nav-links a{white-space:nowrap}
 .brand{flex:none}
 .nav-links .btn-sm{display:inline-flex;align-items:center;gap:.45rem}
-.nav-truck{width:26px;height:16px;flex:none;overflow:visible}
-.nav-truck .tk{animation:truckDrive 2.4s ease-in-out infinite}
-.nav-truck .wh{animation:truckBob .4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
-@keyframes truckDrive{0%,100%{transform:translateX(-2px)}50%{transform:translateX(3px)}}
-@keyframes truckBob{to{transform:translateY(-.6px)}}
-@media (prefers-reduced-motion:reduce){.nav-truck .tk,.nav-truck .wh{animation:none}}
+.nav-truck{width:auto;height:20px;flex:none;display:block;animation:otomBump 2.6s linear infinite;will-change:transform}
+/* One Tail One Meal button: our truck bumping along while the Cairo street rolls past behind it (same as onetailonemeal.com's bar) */
+.nav-links .btn-otom{position:relative;overflow:hidden;text-shadow:0 1px 3px rgba(0,0,0,.8);
+  background:linear-gradient(rgba(24,63,56,.55),rgba(24,63,56,.4)),url(otom/mbar-road.jpg) 0 calc(100% - 1px)/auto 6px repeat-x,url(otom/mbar-street.jpg) 0 -22px/auto 56px repeat-x,#183F38;
+  animation:otomStreet 30s linear infinite}
+.nav-links .btn-otom .nav-truck{filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+@keyframes otomBump{0%,100%{transform:translateY(0)}10%{transform:translateY(-1.5px)}18%{transform:translateY(0)}60%{transform:translateY(0)}68%{transform:translateY(-2px)}76%{transform:translateY(0)}}
+@keyframes otomStreet{from{background-position:0 0,0 calc(100% - 1px),0 -22px}to{background-position:0 0,-1040px calc(100% - 1px),-610px -22px}}
+@media (prefers-reduced-motion:reduce){.nav-truck,.nav-links .btn-otom{animation:none}}
 @media (max-width:1180px) and (min-width:1001px){.nav .wrap{gap:1rem}.nav-links{gap:.95rem}.nav-links a{font-size:.88rem}.nav-links .btn-sm{padding:.5rem .8rem}}
 .subnav{position:sticky;top:68px;z-index:49;background:rgba(4,52,49,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(242,235,221,.08)}
 .subnav .wrap{display:flex;gap:.4rem;height:44px;align-items:center;overflow-x:auto;scrollbar-width:none;justify-content:center}
