@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Spot a Paw — set a new password</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<!--
+  Where the "Choose a new password" link from the reset email lands.
+
+  This used to be a route inside the web app (/app/), which only knows the old
+  Spot database. Spot 1.0.8 sends reset emails from the new shared database,
+  so saving failed there with "Could not update your password".
+
+  This page stands alone and works with both: the recovery token says which
+  project issued it (the "iss" claim of the access token), and the page talks
+  to that project. For token_hash links it tries each known project in turn;
+  a hash the wrong project doesn't know just fails, nothing is used up.
+
+  It also fixes the old ending: after saving, the reader is told to go back to
+  the phone app, instead of being signed in to the web app.
+
+  No analytics on this page: the URL carries a sign-in token.
+  KEEP THIS FILE when the web app build is redeployed into /app/.
+-->
+<style>
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#043431;color:#F2EBDD;margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box}
+  .card{width:100%;max-width:400px;text-align:center}
+  .mark{width:84px;height:84px;margin:0 auto 14px;display:block}
+  h1{font-size:1.5rem;margin:0 0 10px;color:#FF7900}
+  p{line-height:1.5;margin:0 0 14px;color:#F2EBDDdd}
+  form{text-align:start}
+  label{display:block;font-weight:700;margin:14px 0 6px}
+  input{width:100%;box-sizing:border-box;padding:13px 14px;border-radius:12px;border:2px solid #F2EBDD44;background:#0b4a45;color:#F2EBDD;font-size:1rem}
+  input:focus{outline:none;border-color:#FF7900}
+  button{width:100%;margin-top:20px;padding:14px;border:0;border-radius:999px;background:#FF7900;color:#1F5148;font-weight:800;font-size:1rem;cursor:pointer}
+  button[disabled]{opacity:.6;cursor:wait}
+  .err{color:#ffb4a2;min-height:1.4em;margin-top:12px;text-align:center}
+  .muted{font-size:.9rem;color:#F2EBDD99;margin-top:22px}
+  .muted a{color:#FF7900}
+  .hide{display:none}
+  [dir=rtl] body{font-family:"Segoe UI",Tahoma,sans-serif}
+</style>
+</head><body>
+<div class="card">
+  <img class="mark" alt="" src="https://qyyydmjrrtyauyawheos.supabase.co/storage/v1/object/public/report-media/ea87c808-aa49-4286-829b-e69250be5b84/icons/app_icon_spotpin.png">
+
+  <div id="form-box">
+    <h1 data-t="title">Set a new password</h1>
+    <form id="f" novalidate>
+      <label for="p1" data-t="new">New password</label>
+      <input id="p1" type="password" autocomplete="new-password" minlength="6" required>
+      <label for="p2" data-t="confirm">Confirm new password</label>
+      <input id="p2" type="password" autocomplete="new-password" minlength="6" required>
+      <button id="go" type="submit" data-t="save">Save new password</button>
+      <div class="err" id="err" role="alert"></div>
+    </form>
+  </div>
+
+  <div id="done-box" class="hide">
+    <h1 data-t="doneTitle">Password updated</h1>
+    <p data-t="doneText">Now go back to the Spot a Paw app and sign in with your email and your new password.</p>
+    <p class="muted" data-t="noApp" data-html="1">Don't have the app on this phone? <a href="https://spot-a-paw.com/#get">Get it here</a>.</p>
+  </div>
+
+  <div id="bad-box" class="hide">
+    <h1 data-t="badTitle">This link has expired</h1>
+    <p data-t="badText">Reset links work once and only for a short time. Open the Spot a Paw app, type your email on the sign-in screen and tap "Forgot your password?" to get a new one. Use the newest email.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  // Public (anon) keys only. These are compiled into the apps too.
+  var PROJECTS = {
+    afszacrmvnlukcjclzmo: 'sb_publishable_ce4u_vsPJNpeAvc2JnzXpg_86BUQ7Ww',
+    qyyydmjrrtyauyawheos: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF5eXlkbWpycnR5YXV5YXdoZW9zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU0ODU5MjMsImV4cCI6MjEwMTA2MTkyM30.O93FlNx3Sd0QGutNLUEcGH-aUMa4KNcn_V-rzVZc9-o'
+  };
+  var ORDER = ['afszacrmvnlukcjclzmo', 'qyyydmjrrtyauyawheos'];
+
+  var AR = /^ar\b/i.test(navigator.language || '') || /[?&]lang=ar\b/.test(location.search);
+  var T = AR ? {
+    title: 'اختار كلمة مرور جديدة', new: 'كلمة المرور الجديدة', confirm: 'أكّد كلمة المرور الجديدة',
+    save: 'حفظ كلمة المرور الجديدة', saving: 'جاري الحفظ…',
+    short: 'كلمة المرور لازم تكون ٦ حروف على الأقل.', mismatch: 'كلمتين المرور مش زي بعض.',
+    fail: 'ماقدرناش نحفظ كلمة المرور. جرّب تاني، أو اطلب رابط جديد من التطبيق.',
+    same: 'اختار كلمة مرور مختلفة عن القديمة.',
+    doneTitle: 'تم تغيير كلمة المرور',
+    doneText: 'ارجع دلوقتي لتطبيق Spot a Paw وسجّل الدخول بإيميلك وكلمة المرور الجديدة.',
+    noApp: 'التطبيق مش على الموبايل ده؟ <a href="https://spot-a-paw.com/index-ar.html#get">حمّله من هنا</a>.',
+    badTitle: 'الرابط ده انتهى',
+    badText: 'رابط إعادة التعيين بيشتغل مرة واحدة ولوقت قصير. افتح تطبيق Spot a Paw، اكتب إيميلك في شاشة الدخول واضغط «نسيت كلمة المرور؟» عشان يوصلك رابط جديد. استخدم أحدث إيميل.'
+  } : {
+    saving: 'Saving…',
+    short: 'Your password needs at least 6 characters.', mismatch: 'The two passwords are not the same.',
+    fail: 'We could not save your password. Please try again, or ask for a new link in the app.',
+    same: 'Please choose a password that is different from your old one.'
+  };
+  if (AR) {
+    document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl';
+    document.title = 'Spot a Paw — ' + T.title;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (el) {
+      var v = T[el.getAttribute('data-t')]; if (!v) return;
+      if (el.getAttribute('data-html')) el.innerHTML = v; else el.textContent = v;
+    });
+  }
+  function show(id) {
+    ['form-box', 'done-box', 'bad-box'].forEach(function (b) {
+      document.getElementById(b).classList.toggle('hide', b !== id);
+    });
+  }
+
+  // Read the token, then take it out of the address bar.
+  var hash = new URLSearchParams(location.hash.replace(/^#/, ''));
+  var query = new URLSearchParams(location.search);
+  // Arrived through /app/?to=... (old 404 bounce): the real query is inside "to".
+  if (query.get('to')) { try { query = new URLSearchParams(query.get('to').split('?')[1] || ''); } catch (e) {} }
+  var accessToken = hash.get('access_token');
+  var tokenHash = query.get('token_hash') || hash.get('token_hash');
+  var errored = hash.get('error') || query.get('error') || hash.get('error_code');
+  try { history.replaceState(null, '', location.pathname + (AR ? '?lang=ar' : '')); } catch (e) {}
+
+  function refOf(jwt) {
+    try {
+      var b = jwt.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      var c = JSON.parse(decodeURIComponent(escape(atob(b + '==='.slice((b.length + 3) % 4)))));
+      var m = /^https:\/\/([a-z0-9]+)\.supabase\.co\//.exec(c.iss || '');
+      return m && PROJECTS[m[1]] ? m[1] : (c.ref && PROJECTS[c.ref] ? c.ref : null);
+    } catch (e) { return null; }
+  }
+  function call(ref, path, method, body, bearer) {
+    var h = { 'apikey': PROJECTS[ref], 'Content-Type': 'application/json' };
+    // A publishable key (sb_publishable_...) is not a JWT and must not go in Authorization.
+    if (bearer) h['Authorization'] = 'Bearer ' + bearer;
+    else if (PROJECTS[ref].indexOf('eyJ') === 0) h['Authorization'] = 'Bearer ' + PROJECTS[ref];
+    return fetch('https://' + ref + '.supabase.co/auth/v1/' + path, {
+      method: method, headers: h, body: JSON.stringify(body)
+    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._ok = r.ok; return j; }); });
+  }
+
+  var session = null; // {ref, token}
+  var ready;
+  if (errored && !accessToken && !tokenHash) { show('bad-box'); return; }
+  if (accessToken) {
+    var ref = refOf(accessToken);
+    if (!ref) { show('bad-box'); return; }
+    session = { ref: ref, token: accessToken };
+    ready = Promise.resolve();
+  } else if (tokenHash) {
+    // Verify only when the reader presses Save, so a mail scanner that opens
+    // the link cannot use the one-time hash up first.
+    ready = null;
+  } else { show('bad-box'); return; }
+
+  function verifyHash() {
+    var i = 0;
+    return (function next() {
+      if (i >= ORDER.length) return Promise.reject('bad');
+      var ref = ORDER[i++];
+      return call(ref, 'verify', 'POST', { type: 'recovery', token_hash: tokenHash }).then(function (j) {
+        if (j._ok && j.access_token) { session = { ref: ref, token: j.access_token }; return; }
+        return next();
+      });
+    })();
+  }
+
+  var f = document.getElementById('f'), err = document.getElementById('err'), go = document.getElementById('go');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault(); err.textContent = '';
+    var a = document.getElementById('p1').value, b = document.getElementById('p2').value;
+    if (a.length < 6) { err.textContent = T.short; return; }
+    if (a !== b) { err.textContent = T.mismatch; return; }
+    go.disabled = true; var label = go.textContent; go.textContent = T.saving;
+    (session ? Promise.resolve() : verifyHash()).then(function () {
+      return call(session.ref, 'user', 'PUT', { password: a }, session.token);
+    }).then(function (j) {
+      if (j._ok) { show('done-box'); return; }
+      var code = (j.error_code || j.code || '') + ' ' + (j.msg || j.message || '');
+      if (/same_password|different from the old/i.test(code)) err.textContent = T.same;
+      else if (/weak_password|at least/i.test(code)) err.textContent = T.short;
+      else if (/expired|invalid|bad_jwt|session_not_found|401|403/i.test(code) || j.code === 401 || j.code === 403) { show('bad-box'); }
+      else err.textContent = T.fail;
+    }, function () { show('bad-box'); }).then(function () {
+      go.disabled = false; go.textContent = label;
+    });
+  });
+})();
+</script>
+</body></html>
