@@ -123,3 +123,15 @@
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 })();
+
+// Jump links (#section): scroll only this page, so the menu and section bar stay in view.
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const id = a.getAttribute('href'); if (id.length < 2) return;
+  const el = document.querySelector(id); if (!el) return;
+  e.preventDefault();
+  const off = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+  window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - off, behavior: 'smooth' });
+  history.replaceState(null, '', id);
+  document.querySelector('.nav-links.open')?.classList.remove('open');
+});

@@ -44,10 +44,26 @@ html[dir=rtl] .c b{font-family:Cairo,var(--display);font-size:.9rem}
 </style>
 </head>
 <body>
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="https://qyyydmjrrtyauyawheos.supabase.co/storage/v1/object/public/report-media/ea87c808-aa49-4286-829b-e69250be5b84/icons/brand_logo_spotpin_v1.png" alt="Spot a Paw"> Spot a Paw</a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+    <div class="nav-links">
+      <a href="ai.html">Smart tools</a>
+      <a href="videos.html">How-to videos</a>
+      <a href="/please-help/">Please help</a>
+      <a href="help.html">Help centre</a>
+      <a class="lang-pill" href="videos-ar.html" lang="ar" hreflang="ar">عربي</a>
+      <a class="btn btn-ghost btn-sm btn-otom" href="https://onetailonemeal.com" target="_blank" rel="noopener"><img class="nav-truck" src="assets/otom/truck-icon.png" alt="" width="40" height="17">One Tail One Meal</a>
+      <a class="btn btn-orange btn-sm" href="https://spot-a-paw.com/app/">Open the app</a>
+    </div>
+  </div>
+</nav>
 <header class="vh"><div class="wrap">
 <h1>How-to videos</h1><p>Short videos that show you how to use Spot a Paw. Tap one to watch.</p>
-<a class="ln" href="videos-ar.html">العربية</a> <a class="ln" href="help.html">Help centre</a>
+<a class="ln" href="help.html">Help centre</a>
 </div></header>
 <main class="wrap"><h2 class="sec">Getting started</h2><div class="grid"><a class="c" href="v/signup/"><b>How to create an account</b><div class="th"><img src="assets/howto/signup-en.jpg" alt="" loading="lazy"><span class="p">▶</span><span class="d">0:30</span></div></a></div><h2 class="sec">Spotting</h2><div class="grid"><a class="c" href="v/spot-a-dog/"><b>How to spot a dog</b><div class="th"><img src="assets/howto/spot-a-dog-en.jpg" alt="" loading="lazy"><span class="p">▶</span><span class="d">0:30</span></div></a><a class="c" href="v/find-on-map/"><b>How to find your spot on the map</b><div class="th"><img src="assets/howto/find-on-map-en.jpg" alt="" loading="lazy"><span class="p">▶</span><span class="d">0:30</span></div></a></div><h2 class="sec">Feeding spots</h2><div class="grid"><a class="c" href="v/add-feeding-spot/"><b>How to add a feeding spot</b><div class="th"><img src="assets/howto/add-feeding-spot-en.jpg" alt="" loading="lazy"><span class="p">▶</span><span class="d">0:30</span></div></a><a class="c" href="v/log-a-feed/"><b>How to log a feed</b><div class="th"><img src="assets/howto/log-a-feed-en.jpg" alt="" loading="lazy"><span class="p">▶</span><span class="d">0:30</span></div></a></div><h2 class="sec">Communities</h2><div class="grid"><a class="c" href="v/create-community/"><b>How to create a community</b><div class="th"><img src="assets/howto/create-community-en.jpg" alt="" loading="lazy"><span class="p">▶</span><span class="d">0:30</span></div></a></div></main>
 <script>{document.addEventListener('click',async e=>{const b=e.target.closest('[data-url]');if(!b)return;const t=b.textContent;try{await navigator.clipboard.writeText(b.dataset.url);b.textContent='Link copied'}catch(_){prompt('',b.dataset.url)}setTimeout(()=>b.textContent=t,1800)})}</script>
+<script src="assets/site.js?v=navfix2"></script>
 </body></html>

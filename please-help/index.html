@@ -8,7 +8,7 @@
 <link rel="icon" href="https://qyyydmjrrtyauyawheos.supabase.co/storage/v1/object/public/report-media/ea87c808-aa49-4286-829b-e69250be5b84/icons/app_icon_spotpin.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=6c07fc6d">
+<link rel="stylesheet" href="../assets/site.css?v=navfix2">
 <meta property="og:title" content="Stray animals that need help right now">
 <meta property="og:description" content="Live from the Spot a Paw rescue map. Share one, or help.">
 <meta property="og:image" content="https://spot-a-paw.com/assets/og.png">
@@ -66,15 +66,23 @@ src="https://www.facebook.com/tr?id=2131813564093060&ev=PageView&noscript=1"
 <!-- End Meta Pixel Code -->
 </head>
 <body>
-<div class="pwrap">
-  <div class="ptop">
-    <a class="pbrand" href="/">
-      <img src="https://qyyydmjrrtyauyawheos.supabase.co/storage/v1/object/public/report-media/ea87c808-aa49-4286-829b-e69250be5b84/icons/brand_logo_spotpin_v1.png" alt="Spot a Paw">
-      <b>Spot a Paw</b>
-    </a>
-    <span class="plang"><a id="l-en" href="/please-help/">English</a><a id="l-ar" href="/please-help/?lang=ar">العربية</a></span>
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="https://qyyydmjrrtyauyawheos.supabase.co/storage/v1/object/public/report-media/ea87c808-aa49-4286-829b-e69250be5b84/icons/brand_logo_spotpin_v1.png" alt="Spot a Paw"> Spot a Paw</a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+    <div class="nav-links">
+      <a href="/ai.html">Smart tools</a>
+      <a href="/videos.html">How-to videos</a>
+      <a href="/please-help/">Please help</a>
+      <a href="/help.html">Help centre</a>
+      <a class="lang-pill" href="/please-help/?lang=ar" lang="ar" hreflang="ar">عربي</a>
+      <a class="btn btn-ghost btn-sm btn-otom" href="https://onetailonemeal.com" target="_blank" rel="noopener"><img class="nav-truck" src="/assets/otom/truck-icon.png" alt="" width="40" height="17">One Tail One Meal</a>
+      <a class="btn btn-orange btn-sm" href="https://spot-a-paw.com/app/">Open the app</a>
+    </div>
   </div>
-
+</nav>
+<div class="pwrap">
+  
   <div class="phead">
     <h1 id="h1">These street animals need help now</h1>
     <p id="lead">Live from the Spot a Paw rescue map. Share one with someone nearby, or open it in the app to see where it is and help.</p>
@@ -142,6 +150,11 @@ src="https://www.facebook.com/tr?id=2131813564093060&ev=PageView&noscript=1"
   if (ar) {
     document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl';
     document.title = 'ساعدهم الآن — Spot a Paw';
+    var NAVAR = {'/ai.html':['/ai-ar.html','الأدوات الذكية'],'/videos.html':['/videos-ar.html','فيديوهات الشرح'],'/please-help/':['/please-help/?lang=ar','ساعدهم الآن'],'/help.html':['/help-ar.html','مركز المساعدة']};
+    document.querySelectorAll('.nav-links > a:not(.btn):not(.lang-pill)').forEach(function (a) { var t = NAVAR[a.getAttribute('href')]; if (t) { a.setAttribute('href', t[0]); a.textContent = t[1]; } });
+    var lp = document.querySelector('.nav-links .lang-pill'); if (lp) { lp.href = '/please-help/'; lp.textContent = 'English'; lp.lang = 'en'; }
+    var oa = document.querySelector('.nav-links .btn-orange'); if (oa) oa.textContent = 'افتح التطبيق';
+
     document.getElementById('h1').textContent = 'حيوانات الشارع دي محتاجة مساعدة دلوقتي';
     document.getElementById('lead').textContent = 'مباشرة من خريطة الإنقاذ في Spot a Paw. شاركها مع حد قريب، أو افتحها في التطبيق عشان تشوف مكانها وتساعد.';
     document.getElementById('cta-b').textContent = 'شفت حيوان محتاج مساعدة؟';
@@ -150,7 +163,6 @@ src="https://www.facebook.com/tr?id=2131813564093060&ev=PageView&noscript=1"
     document.getElementById('note').textContent = 'جارٍ التحميل…';
     document.getElementById('foot').innerHTML = 'Spot a Paw هي خريطة إنقاذ حيوانات الشارع، الذراع التقني لـ <a href="https://onetailonemeal.com/index-ar.html">One Tail One Meal</a>. مجاني، للأبد.';
   }
-  document.getElementById(ar ? 'l-ar' : 'l-en').className = 'on';
 
   var PAW = 'https://qyyydmjrrtyauyawheos.supabase.co/storage/v1/object/public/report-media/ea87c808-aa49-4286-829b-e69250be5b84/icons/brand_logo_spotpin_v1.png';
 
@@ -200,6 +212,7 @@ src="https://www.facebook.com/tr?id=2131813564093060&ev=PageView&noscript=1"
     });
 })();
 </script>
+<script src="../assets/site.js?v=navfix2"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a39fe39a257b46d0baa238142894dc31"}'></script>
 </body>
 </html>
