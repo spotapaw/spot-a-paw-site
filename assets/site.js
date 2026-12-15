@@ -104,7 +104,7 @@
   const onScroll = () => {
     let cur = null;
     secLinks.forEach(a => { const el = document.querySelector(norm(a).hash); if (el.getBoundingClientRect().top <= 150) cur = a; });
-    if (cur) set(cur); else if (!pageLink) set(null);
+    set(cur || secLinks[0]);
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 })();
