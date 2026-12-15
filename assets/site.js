@@ -108,3 +108,18 @@
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 })();
+
+// Section bar (home page): orange marks the section you are reading.
+(function () {
+  const bar = document.querySelector('.subnav'); if (!bar) return;
+  const links = [...bar.querySelectorAll('a[href^="#"]')].filter(a => document.querySelector(a.getAttribute('href')));
+  let last = null;
+  const onScroll = () => {
+    let cur = null;
+    links.forEach(a => { if (document.querySelector(a.getAttribute('href')).getBoundingClientRect().top <= 140) cur = a; });
+    if (cur === last) return; last = cur;
+    links.forEach(l => l.classList.toggle('active', l === cur));
+    if (cur) bar.querySelector('.wrap').scrollTo({ left: cur.offsetLeft - 40, behavior: 'smooth' });
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();

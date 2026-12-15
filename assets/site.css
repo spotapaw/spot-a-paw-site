@@ -51,6 +51,14 @@ p{margin:0 0 1em}
 @keyframes truckBob{to{transform:translateY(-.6px)}}
 @media (prefers-reduced-motion:reduce){.nav-truck .tk,.nav-truck .wh{animation:none}}
 @media (max-width:1180px) and (min-width:1001px){.nav .wrap{gap:1rem}.nav-links{gap:.95rem}.nav-links a{font-size:.88rem}.nav-links .btn-sm{padding:.5rem .8rem}}
+.subnav{position:sticky;top:68px;z-index:49;background:rgba(4,52,49,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(242,235,221,.08)}
+.subnav .wrap{display:flex;gap:.4rem;height:44px;align-items:center;overflow-x:auto;scrollbar-width:none;justify-content:center}
+.subnav .wrap::-webkit-scrollbar{display:none}
+.subnav a{flex:none;white-space:nowrap;color:var(--ivory);opacity:.75;text-decoration:none;font-size:.85rem;font-weight:600;padding:.3rem .75rem;border-radius:999px}
+.subnav a:hover{opacity:1;background:rgba(242,235,221,.08)}
+.subnav a.active{opacity:1;color:var(--orange);background:rgba(255,121,0,.12)}
+@media (max-width:1180px){.subnav .wrap{justify-content:flex-start}}
+section[id]{scroll-margin-top:124px}
 .nav-toggle{display:none;margin-left:auto;background:none;border:0;color:var(--ivory);font-size:1.6rem;cursor:pointer}
 @media (max-width:1000px){
   .nav-links{display:none;position:absolute;left:0;right:0;top:68px;background:var(--deep);flex-direction:column;padding:1rem 4vw 1.4rem;gap:1rem;border-bottom:1px solid rgba(242,235,221,.1)}
