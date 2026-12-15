@@ -179,3 +179,39 @@ document.addEventListener('click', (e) => {
   s.querySelector('button').addEventListener('click', () => { s.remove(); try { localStorage.setItem('otomStrip', 'off'); } catch (e) {} });
   nav.before(s);
 })();
+
+// Follow us bar (same links as onetailonemeal.com). Desktop: on the right edge. Phones: above the bottom bar, and in the Menu.
+(function () {
+  const ar = document.documentElement.lang === 'ar' || /[?&]lang=ar/.test(location.search);
+  const L = [
+    ['Facebook', 'https://www.facebook.com/onetailonemealfoundation', '<path fill="currentColor" d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V22z"/>'],
+    ['Instagram', 'https://www.instagram.com/onetailonemeal/', '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/>'],
+    ['TikTok', 'https://www.tiktok.com/@onetailonemeal', '<path fill="currentColor" d="M16.6 3c.4 2.3 1.9 3.8 4.1 4v3.1c-1.5 0-2.9-.4-4.1-1.2v6.4a5.8 5.8 0 1 1-5.8-5.8c.3 0 .6 0 .9.1v3.2a2.6 2.6 0 1 0 1.8 2.5V3z"/>'],
+    ['YouTube', 'https://www.youtube.com/@onetailonemeal?sub_confirmation=1', '<path fill="currentColor" fill-rule="evenodd" d="M6.5 5h11A4.5 4.5 0 0 1 22 9.5v5a4.5 4.5 0 0 1-4.5 4.5h-11A4.5 4.5 0 0 1 2 14.5v-5A4.5 4.5 0 0 1 6.5 5ZM10 9.2v5.6l4.8-2.8Z"/>'],
+    ['X', 'https://www.x.com/OneTailOneMeal', '<path fill="currentColor" transform="translate(2.6 2.6) scale(.78)" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>'],
+    [ar ? 'واتساب' : 'WhatsApp', 'https://wa.me/61413618245', '<path fill="currentColor" d="M12 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.1-1.3A9.9 9.9 0 1 0 12 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.1Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.3-.2-.6-.3Z"/>']
+  ];
+  const T = ar ? { follow: 'تابعنا', min: 'تصغير', open: 'افتح روابط التواصل' } : { follow: 'Follow us', min: 'Collapse', open: 'Open follow links' };
+  const icons = L.map(([n, u, p]) => '<a href="' + u + '" target="_blank" rel="noopener" aria-label="' + n + '" title="' + n + '"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">' + p + '</svg></a>').join('');
+  const b = document.createElement('aside'); b.className = 'sbar'; b.hidden = true; b.setAttribute('aria-label', T.follow);
+  b.innerHTML = '<span class="sbar-label">' + T.follow + '</span>' + icons +
+    '<button type="button" class="sbar-ctl" aria-label="' + T.min + '" title="' + T.min + '"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+  const t = document.createElement('button'); t.type = 'button'; t.className = 'sbar-tab'; t.hidden = true; t.setAttribute('aria-label', T.open); t.title = T.open;
+  t.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><g fill="currentColor"><ellipse cx="6" cy="9.5" rx="2.1" ry="2.6"/><ellipse cx="10" cy="5.8" rx="2.1" ry="2.7"/><ellipse cx="14.4" cy="5.8" rx="2.1" ry="2.7"/><ellipse cx="18.3" cy="9.5" rx="2.1" ry="2.6"/><path d="M12.2 11.3c-2.9 0-6.1 4.3-6.1 6.6 0 1.6 1.2 2.4 2.7 2.4 1.4 0 2.2-.8 3.4-.8s2 .8 3.4.8c1.5 0 2.7-.8 2.7-2.4 0-2.3-3.2-6.6-6.1-6.6z"/></g></svg>';
+  document.body.append(b, t);
+  // The same links inside the phone Menu, so they are always one tap away
+  const panel = document.querySelector('.nav-links');
+  if (panel) { const m = document.createElement('div'); m.className = 'menu-follow'; m.innerHTML = '<small>' + T.follow + '</small><div>' + icons + '</div>'; panel.appendChild(m); }
+  const K = 'spotFollowCollapsed';
+  const today = () => new Date().toISOString().slice(0, 10);
+  const get = () => { try { return localStorage.getItem(K); } catch (e) { return null; } };
+  const put = (v) => { try { v ? localStorage.setItem(K, v) : localStorage.removeItem(K); } catch (e) {} };
+  const open = () => { t.hidden = true; b.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => b.classList.add('show'))); };
+  const tab = () => { b.classList.remove('show'); b.hidden = true; t.hidden = false; };
+  b.querySelector('.sbar-ctl').addEventListener('click', () => { put(today()); tab(); t.focus(); });
+  t.addEventListener('click', () => { put(null); open(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !b.hidden) { put(today()); tab(); } });
+  if (get() === today()) { tab(); return; }
+  put(null);
+  setTimeout(open, 1500);
+})();
