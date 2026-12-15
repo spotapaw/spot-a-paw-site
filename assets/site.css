@@ -277,15 +277,35 @@ kbd{background:var(--nile);color:var(--ivory);padding:.15rem .5rem;border-radius
 .web-alt{margin-top:.9rem;font-weight:600}
 .web-alt a{color:var(--orange)}
 
-/* phone: short key menu under the top bar; details live behind the menu button */
-.mnav{display:none}
+/* One Tail One Meal strip at the top */
+.otom-strip{position:relative;display:flex;align-items:center;height:40px;overflow:hidden;color:var(--ivory);background:linear-gradient(rgba(24,63,56,.55),rgba(24,63,56,.4)),url(otom/mbar-road.jpg) 0 calc(100% - 1px)/auto 7px repeat-x,url(otom/mbar-street.jpg) 0 -20px/auto 64px repeat-x,#183F38;animation:otomStreet 30s linear infinite}
+.otom-strip a{flex:1;align-self:stretch;display:flex;align-items:center;justify-content:center;color:var(--ivory);text-decoration:none;font-weight:700;font-size:.9rem;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.otom-strip a span{position:relative;z-index:1;background:rgba(4,52,49,.55);padding:.15rem .7rem;border-radius:999px}
+.otom-strip a:hover span{color:var(--orange)}
+.otom-truck{position:absolute;bottom:4px;left:-60px;height:20px;width:auto;animation:otomDrive 16s linear infinite}
+html[dir=rtl] .otom-truck{transform:scaleX(-1);animation-name:otomDriveR}
+.otom-strip button{position:relative;z-index:2;background:none;border:0;color:var(--ivory);font-size:1rem;width:44px;height:40px;cursor:pointer;opacity:.85}
+@keyframes otomDrive{from{left:-60px}to{left:100%}}
+@keyframes otomDriveR{from{left:100%}to{left:-60px}}
+@media (prefers-reduced-motion:reduce){.otom-strip,.otom-truck{animation:none}.otom-truck{left:12px}}
+
+/* phone: app-style bar at the bottom, Open the app in the top bar, Menu opens the rest */
+.tabbar,.nav-app,.menu-secs,.menu-stores{display:none}
 @media (max-width:1040px){
-  .subnav{display:none}
-  .mnav{display:block;position:sticky;top:68px;z-index:49;background:rgba(4,52,49,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(242,235,221,.08)}
-  .mnav .wrap{display:flex;justify-content:space-around;align-items:center;height:46px;gap:.3rem}
-  .mnav a{color:var(--ivory);opacity:.85;text-decoration:none;font-weight:600;font-size:.92rem;white-space:nowrap;padding:.35rem .7rem;border-radius:999px}
-  .mnav a.active{color:var(--orange);opacity:1;background:rgba(255,121,0,.12)}
-  section[id]{scroll-margin-top:124px}
+  .subnav,.nav-toggle{display:none!important}
+  .nav-app{display:inline-flex;margin-inline-start:auto}
+  .nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--deep)}
+  body.has-tabbar{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
+  .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--deep);border-top:1px solid rgba(242,235,221,.12);padding-bottom:env(safe-area-inset-bottom,0px)}
+  .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:62px;color:var(--ivory);opacity:.8;text-decoration:none;font-family:inherit;font-weight:600;font-size:.72rem;line-height:1.1;white-space:nowrap;background:none;border:0;cursor:pointer}
+  .tabbar a.active,.tabbar button.active{color:var(--orange);opacity:1}
+  .nav-links{position:fixed;top:auto;bottom:calc(62px + env(safe-area-inset-bottom,0px));max-height:75vh;overflow:auto;z-index:59;box-shadow:0 -12px 30px rgba(0,0,0,.35);border-radius:20px 20px 0 0}
+  .nav-links a.in-tab,.nav-links a.btn-orange{display:none}
+  .menu-secs{display:flex;flex-wrap:wrap;gap:.45rem}
+  .menu-secs{justify-content:center}
+  .menu-secs small{width:100%;text-align:center;color:var(--ivory);opacity:.65;font-size:.75rem}
+  .menu-secs a{border:1px solid rgba(242,235,221,.3);border-radius:999px;padding:.3rem .75rem;font-size:.85rem;color:var(--ivory);text-decoration:none}
+  .menu-stores{display:flex;margin-top:.2rem;justify-content:center}
+  section[id]{scroll-margin-top:80px}
 }
-@media (max-width:380px){.mnav a{font-size:.84rem;padding:.3rem .45rem}}
 html[dir=rtl] .nav-toggle{margin-left:0;margin-right:auto}

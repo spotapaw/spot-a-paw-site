@@ -93,10 +93,36 @@
 (function () {
   const links = [...document.querySelectorAll('.nav-links > a:not(.btn):not(.lang-pill)')];
   if (!links.length) return;
-  // Phone: the first three items (How it works, How-to videos, Please help) also sit in a short bar across the top.
+  // Phone: app-style bar at the bottom (How it works, Videos, Rescue, Menu). Menu opens the rest.
   const nav = document.querySelector('.nav');
-  const mlinks = links.slice(0, 3).map(a => { const c = a.cloneNode(true); c.removeAttribute('style'); return c; });
-  if (nav) { const bar = document.createElement('nav'); bar.className = 'mnav'; bar.setAttribute('aria-label', document.documentElement.lang === 'ar' ? 'الأقسام الرئيسية' : 'Main'); const w = document.createElement('div'); w.className = 'wrap'; mlinks.forEach(c => w.appendChild(c)); bar.appendChild(w); nav.after(bar); }
+  const ar = document.documentElement.lang === 'ar' || /[?&]lang=ar/.test(location.search);
+  const ICON = {
+    how: '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    vid: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>',
+    res: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>'
+  };
+  const svg = (k) => '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICON[k] + '</svg>';
+  const short = ar ? ['إزاي بيشتغل', 'الفيديوهات', 'إنقاذ'] : ['How it works', 'Videos', 'Rescue'];
+  const mlinks = links.slice(0, 3).map((a, i) => { const c = document.createElement('a'); c.href = a.getAttribute('href'); c.innerHTML = svg(['how', 'vid', 'res'][i]) + '<span>' + short[i] + '</span>'; a.classList.add('in-tab'); return c; });
+  const panel = document.querySelector('.nav-links');
+  if (nav && panel) {
+    const tab = document.createElement('nav'); tab.className = 'tabbar'; tab.setAttribute('aria-label', ar ? 'القائمة' : 'Menu');
+    mlinks.forEach(c => tab.appendChild(c));
+    const mb = document.createElement('button'); mb.type = 'button'; mb.className = 'tab-menu'; mb.setAttribute('aria-expanded', 'false');
+    mb.innerHTML = svg('menu') + '<span>' + (ar ? 'القائمة' : 'Menu') + '</span>';
+    mb.addEventListener('click', () => { const o = panel.classList.toggle('open'); mb.classList.toggle('active', o); mb.setAttribute('aria-expanded', o); });
+    tab.appendChild(mb); document.body.appendChild(tab); document.body.classList.add('has-tabbar');
+    // Open the app sits in the top bar on phones
+    const app = panel.querySelector('a.btn-orange');
+    if (app) { const c = app.cloneNode(true); c.classList.add('nav-app'); nav.querySelector('.wrap').appendChild(c); }
+    // Menu extras: the page's sections, the store buttons
+    const sub = document.querySelector('.subnav');
+    if (sub) { const box = document.createElement('div'); box.className = 'menu-secs'; box.innerHTML = '<small>' + (ar ? 'في الصفحة دي' : 'On this page') + '</small>'; sub.querySelectorAll('a').forEach(a => box.appendChild(a.cloneNode(true))); panel.appendChild(box); }
+    const st = document.querySelector('.stores');
+    if (st) { const c = st.cloneNode(true); c.className = 'stores menu-stores'; panel.appendChild(c); }
+    panel.addEventListener('click', (e) => { if (e.target.closest('a')) { panel.classList.remove('open'); mb.classList.remove('active'); mb.setAttribute('aria-expanded', 'false'); } });
+  }
   const here = location.pathname.replace(/index(-ar)?\.html$/, '').replace(/-ar(\.html)$/, '$1');
   const norm = (a) => { const u = new URL(a.href, location.href); return { path: u.pathname.replace(/index(-ar)?\.html$/, '').replace(/-ar(\.html)$/, '$1'), hash: u.hash, same: u.origin === location.origin }; };
   const set = (a) => links.forEach((l, i) => { l.classList.toggle('active', l === a); if (mlinks[i]) mlinks[i].classList.toggle('active', l === a); });
@@ -141,3 +167,15 @@ document.addEventListener('click', (e) => {
   history.replaceState(null, '', id);
   document.querySelector('.nav-links.open')?.classList.remove('open');
 });
+
+// One Tail One Meal strip: the truck drives along the top of every page; tap to visit, X to hide.
+(function () {
+  let hidden = false; try { hidden = localStorage.getItem('otomStrip') === 'off'; } catch (e) {}
+  const nav = document.querySelector('.nav'); if (hidden || !nav) return;
+  const ar = document.documentElement.lang === 'ar' || /[?&]lang=ar/.test(location.search);
+  const base = document.querySelector('link[href*="site.css"]').getAttribute('href').replace(/site\.css.*$/, '');
+  const s = document.createElement('div'); s.className = 'otom-strip';
+  s.innerHTML = '<a href="https://onetailonemeal.com" target="_blank" rel="noopener"><img class="otom-truck" src="' + base + 'otom/truck-icon.png" alt="" width="46" height="20"><span>One Tail One Meal' + (ar ? ': <bdi>شوف الخطة</bdi>' : ': see the plan') + '</span></a><button type="button" aria-label="' + (ar ? 'اقفل' : 'Close') + '">✕</button>';
+  s.querySelector('button').addEventListener('click', () => { s.remove(); try { localStorage.setItem('otomStrip', 'off'); } catch (e) {} });
+  nav.before(s);
+})();
