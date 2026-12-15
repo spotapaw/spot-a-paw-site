@@ -37,9 +37,11 @@
   .muted{font-size:.9rem;color:#F2EBDD99;margin-top:22px}
   .muted a{color:#FF7900}
   .hide{display:none}
+  #lang{position:fixed;top:14px;inset-inline-end:16px;color:#FF7900;font-weight:700;text-decoration:none;padding:6px 12px;border:1.5px solid #FF790088;border-radius:999px;font-size:.95rem}
   [dir=rtl] body{font-family:"Segoe UI",Tahoma,sans-serif}
 </style>
 </head><body>
+<a id="lang" href="#" lang="ar">العربية</a>
 <div class="card">
   <img class="mark" alt="" src="https://qyyydmjrrtyauyawheos.supabase.co/storage/v1/object/public/report-media/ea87c808-aa49-4286-829b-e69250be5b84/icons/app_icon_spotpin.png">
 
@@ -76,8 +78,9 @@
   };
   var ORDER = ['afszacrmvnlukcjclzmo', 'qyyydmjrrtyauyawheos'];
 
-  var AR = /^ar\b/i.test(navigator.language || '') || /[?&]lang=ar\b/.test(location.search);
-  var T = AR ? {
+  var q0 = location.search;
+  var AR = /[?&]lang=ar\b/.test(q0) || (!/[?&]lang=en\b/.test(q0) && /^ar\b/i.test(navigator.language || ''));
+  var ARt = {
     title: 'اختار كلمة مرور جديدة', new: 'كلمة المرور الجديدة', confirm: 'أكّد كلمة المرور الجديدة',
     save: 'حفظ كلمة المرور الجديدة', saving: 'جاري الحفظ…',
     short: 'كلمة المرور لازم تكون ٦ حروف على الأقل.', mismatch: 'كلمتين المرور مش زي بعض.',
@@ -88,20 +91,32 @@
     noApp: 'التطبيق مش على الموبايل ده؟ <a href="https://spot-a-paw.com/index-ar.html#get">حمّله من هنا</a>.',
     badTitle: 'الرابط ده انتهى',
     badText: 'رابط إعادة التعيين بيشتغل مرة واحدة ولوقت قصير. افتح تطبيق Spot a Paw، اكتب إيميلك في شاشة الدخول واضغط «نسيت كلمة المرور؟» عشان يوصلك رابط جديد. استخدم أحدث إيميل.'
-  } : {
+  };
+  var ENt = {
     saving: 'Saving…',
     short: 'Your password needs at least 6 characters.', mismatch: 'The two passwords are not the same.',
     fail: 'We could not save your password. Please try again, or ask for a new link in the app.',
     same: 'Please choose a password that is different from your old one.'
   };
-  if (AR) {
-    document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl';
-    document.title = 'Spot a Paw — ' + T.title;
+  // Keep the English page text so the switch can go back to it.
+  Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (el) {
+    ENt[el.getAttribute('data-t')] = el.getAttribute('data-html') ? el.innerHTML : el.textContent;
+  });
+  var T;
+  function applyLang(ar) {
+    AR = ar; T = ar ? ARt : ENt;
+    document.documentElement.lang = ar ? 'ar' : 'en'; document.documentElement.dir = ar ? 'rtl' : 'ltr';
+    document.title = 'Spot a Paw — ' + (ar ? ARt.title : ENt.title);
     Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (el) {
       var v = T[el.getAttribute('data-t')]; if (!v) return;
       if (el.getAttribute('data-html')) el.innerHTML = v; else el.textContent = v;
     });
+    var l = document.getElementById('lang');
+    l.textContent = ar ? 'English' : 'العربية'; l.lang = ar ? 'en' : 'ar';
+    var e = document.getElementById('err'); if (e) e.textContent = '';
+    try { history.replaceState(null, '', location.pathname + (ar ? '?lang=ar' : '?lang=en')); } catch (x) {}
   }
+  document.getElementById('lang').addEventListener('click', function (e) { e.preventDefault(); applyLang(!AR); });
   function show(id) {
     ['form-box', 'done-box', 'bad-box'].forEach(function (b) {
       document.getElementById(b).classList.toggle('hide', b !== id);
@@ -116,7 +131,12 @@
   var accessToken = hash.get('access_token');
   var tokenHash = query.get('token_hash') || hash.get('token_hash');
   var errored = hash.get('error') || query.get('error') || hash.get('error_code');
-  try { history.replaceState(null, '', location.pathname + (AR ? '?lang=ar' : '')); } catch (e) {}
+  // Keep the token for this tab only, so a reload (or a slow first load) doesn't lose it.
+  try {
+    if (accessToken || tokenHash) sessionStorage.setItem('spr', JSON.stringify({a: accessToken, h: tokenHash}));
+    else if (!errored) { var kept = JSON.parse(sessionStorage.getItem('spr') || 'null'); if (kept) { accessToken = kept.a; tokenHash = kept.h; } }
+  } catch (e) {}
+  applyLang(AR);
 
   function refOf(jwt) {
     try {
@@ -172,7 +192,7 @@
     (session ? Promise.resolve() : verifyHash()).then(function () {
       return call(session.ref, 'user', 'PUT', { password: a }, session.token);
     }).then(function (j) {
-      if (j._ok) { show('done-box'); return; }
+      if (j._ok) { try { sessionStorage.removeItem('spr'); } catch (e) {} show('done-box'); return; }
       var code = (j.error_code || j.code || '') + ' ' + (j.msg || j.message || '');
       if (/same_password|different from the old/i.test(code)) err.textContent = T.same;
       else if (/weak_password|at least/i.test(code)) err.textContent = T.short;
